@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ответственны ли мы за чужие чувства? - YouTalk</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header (тот же стиль) */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header__container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 20px;
+        }
+
+        .header__logo {
+            color: white;
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+
+        .header__logo:hover {
+            transform: scale(1.05);
+        }
+
+        .header__nav {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .header__nav-link {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .header__nav-link:hover {
+            color: #ffd700;
+        }
+
+        .header__nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #ffd700;
+            transition: width 0.3s ease;
+        }
+
+        .header__nav-link:hover::after {
+            width: 100%;
+        }
+
+        .header__button {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        .header__button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+        }
+
+        .header__burger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .header__burger-line {
+            width: 25px;
+            height: 3px;
+            background: white;
+            transition: all 0.3s ease;
+        }
+
+        /* Main Article Content */
+        .main {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 3rem;
+            padding: 3rem 0;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .article {
+            background: white;
+            border-radius: 15px;
+            padding: 3rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .article__breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 2rem;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .article__breadcrumb a {
+            color: #667eea;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .article__breadcrumb a:hover {
+            color: #764ba2;
+        }
+
+        .article__header {
+            margin-bottom: 2rem;
+        }
+
+        .article__category {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .article__title {
+            font-size: 3rem;
+            color: #333;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .article__meta {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            padding: 1rem 0;
+            border-bottom: 2px solid #f0f0f0;
+            margin-bottom: 2rem;
+        }
+
+        .article__author {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .article__author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .article__author-info h4 {
+            color: #333;
+            margin-bottom: 2px;
+        }
+
+        .article__author-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .article__date,
+        .article__reading-time {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .article__image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            margin-bottom: 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+        }
+
+        .article__content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .article__content h2 {
+            font-size: 2rem;
+            color: #333;
+            margin: 2rem 0 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .article__content h3 {
+            font-size: 1.5rem;
+            color: #333;
+            margin: 1.5rem 0 1rem;
+        }
+
+        .article__content p {
+            margin-bottom: 1.5rem;
+        }
+
+        .article__content blockquote {
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            font-style: italic;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .article__content ul,
+        .article__content ol {
+            margin: 1.5rem 0;
+            padding-left: 2rem;
+        }
+
+        .article__content li {
+            margin-bottom: 0.5rem;
+        }
+
+        .article__tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 3rem 0;
+            padding: 2rem 0;
+            border-top: 2px solid #f0f0f0;
+        }
+
+        .article__tag {
+            background: #f8f9fa;
+            color: #667eea;
+            padding: 8px 16px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 2px solid #f0f0f0;
+        }
+
+        .article__tag:hover {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .sidebar__block {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .sidebar__title {
+            font-size: 1.3rem;
+            color: #333;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #667eea;
+        }
+
+        .sidebar__article {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid #f0f0f0;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .sidebar__article:last-child {
+            border-bottom: none;
+        }
+
+        .sidebar__article:hover {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 1rem;
+        }
+
+        .sidebar__article-image {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .sidebar__article-content h4 {
+            font-size: 0.95rem;
+            color: #333;
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+        }
+
+        .sidebar__article-date {
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        .sidebar__author {
+            text-align: center;
+        }
+
+        .sidebar__author-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 0 auto 1rem;
+        }
+
+        .sidebar__author h3 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar__author p {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* Footer (тот же стиль) */
+        .footer {
+            background: #2c3e50;
+            color: white;
+            padding: 3rem 0 1rem;
+            margin-top: 3rem;
+        }
+
+        .footer__content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer__section h3 {
+            margin-bottom: 1rem;
+            color: #ffd700;
+        }
+
+        .footer__nav {
+            list-style: none;
+        }
+
+        .footer__nav-link {
+            color: #ecf0f1;
+            text-decoration: none;
+            margin-bottom: 0.5rem;
+            display: block;
+            transition: color 0.3s ease;
+        }
+
+        .footer__nav-link:hover {
+            color: #ffd700;
+        }
+
+        .footer__subscribe {
+            display: flex;
+            gap: 10px;
+            margin-top: 1rem;
+        }
+
+        .footer__email {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 25px;
+            outline: none;
+        }
+
+        .footer__subscribe-btn {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .footer__subscribe-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .footer__contacts p {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer__bottom {
+            border-top: 1px solid #34495e;
+            padding-top: 1rem;
+            text-align: center;
+            color: #bdc3c7;
+        }
+
+        .footer__links {
+            margin-top: 1rem;
+        }
+
+        .footer__links a {
+            color: #bdc3c7;
+            text-decoration: none;
+            margin: 0 1rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer__links a:hover {
+            color: #ffd700;
+        }
+
+        /* Icons */
+        .icon {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .main {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .sidebar {
+                order: -1;
+            }
+            
+            .sidebar__block {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header__nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(102, 126, 234, 0.95);
+                flex-direction: column;
+                padding: 1rem;
+                gap: 1rem;
+                backdrop-filter: blur(10px);
+            }
+
+            .header__nav.active {
+                display: flex;
+            }
+
+            .header__burger {
+                display: flex;
+            }
+
+            .article {
+                padding: 2rem 1.5rem;
+            }
+
+            .article__title {
+                font-size: 2rem;
+            }
+
+            .article__meta {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+
+            .footer__content {
+                grid-template-columns: 1fr;
+            }
+
+            .footer__subscribe {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            .article {
+                padding: 1.5rem 1rem;
+            }
+
+            .article__title {
+                font-size: 1.8rem;
+            }
+
+            .article__content {
+                font-size: 1rem;
+            }
+
+            .article__content h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header__container">
+                <a href="#" class="header__logo">YouTalk</a>
+                <nav class="header__nav" id="nav">
+                    <a href="#" class="header__nav-link">Главная</a>
+                    <a href="#" class="header__nav-link">Статьи</a>
+                    <a href="#" class="header__nav-link">Специалисты</a>
+                    <a href="#" class="header__nav-link">О нас</a>
+                    <a href="#" class="header__nav-link">Контакты</a>
+                </nav>
+                <button class="header__button">Записаться</button>
+                <div class="header__burger" id="burger">
+                    <span class="header__burger-line"></span>
+                    <span class="header__burger-line"></span>
+                    <span class="header__burger-line"></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <main class="main">
+            <article class="article">
+                <div class="article__breadcrumb">
+                    <a href="#">Главная</a>
+                    <svg class="icon" viewBox="0 0 24 24" fill="none">
+                        <polyline points="9,18 15,12 9,6" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    <a href="#">Личные границы</a>
+                    <svg class="icon" viewBox="0 0 24 24" fill="none">
+                        <polyline points="9,18 15,12 9,6" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    <span>Ответственны ли мы за чужие чувства?</span>
+                </div>
+
+                <header class="article__header">
+                    <span class="article__category">Личные границы</span>
+                    <h1 class="article__title">Ответственны ли мы за чужие чувства?</h1>
+                    
+                    <div class="article__meta">
+                        <div class="article__author">
+                            <div class="article__author-avatar">АС</div>
+                            <div class="article__author-info">
+                                <h4>Анна Смирнова</h4>
+                                <p>Клинический психолог</p>
+                            </div>
+                        </div>
+                        
+                        <div class="article__date">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none">
+                                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                                <polyline points="12,6 12,12 16,14" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            15 января 2025
+                        </div>
+                        
+                        <div class="article__reading-time">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none">
+                                <path d="M12 6.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z" stroke="currentColor" stroke-width="2"/>
+                                <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2z" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            5 минут чтения
+                        </div>
+                    </div>
+                </header>
+
+                <div class="article__image">
+                    <svg width="100" height="100" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2L2 7v10c0 5.55 3.84 9.74 9 11 5.16-1.26 9-5.45 9-11V7l-10-5z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+
+                <div class="article__content">
+                    <p>Многие из нас с детства усвоили установку: "Не расстраивай маму", "Ты сделал папу грустным", "Из-за тебя бабушка переживает". Эти фразы формируют убеждение, что мы несем ответственность за эмоциональное состояние других людей. Но так ли это на самом деле?</p>
+
+                    <h2>Что такое эмоциональная ответственность</h2>
+                    
+                    <p>Эмоциональная ответственность — это понимание того, кто отвечает за чьи чувства и реакции. Здоровые границы предполагают, что каждый человек несет ответственность за свои собственные эмоции, а не за эмоции других людей.</p>
+
+                    <p>Конечно, наши действия могут влиять на настроение окружающих. Но между "влиять" и "нести ответственность" — огромная разница. Мы можем быть причиной, но не обязательно ответственными за реакцию другого человека.</p>
+
+                    <blockquote>
+                        "Вы можете быть причиной чьих-то чувств, но не их источником. Источник эмоций всегда находится внутри самого человека." — Мелоди Битти, психотерапевт
+                    </blockquote>
+
+                    <h2>Признаки нездоровой эмоциональной ответственности</h2>
+
+                    <p>Если вы берете на себя ответственность за чужие чувства, вы можете заметить у себя следующие паттерны:</p>
+
+                    <ul>
+                        <li>Постоянное чувство вины за расстройство других людей</li>
+                        <li>Избегание конфликтов любой ценой</li>
+                        <li>Компульсивное желание "починить" чужое плохое настроение</li>
+                        <li>Трудности с выражением собственных потребностей</li>
+                        <li>Хроническая усталость от попыток всех "спасти"</li>
+                        <li>Чувство контроля над эмоциями других (и фрустрация, когда это не получается)</li>
+                    </ul>
+
+                    <h3>Пример из практики</h3>
+
+                    <p>Клиентка Мария всегда чувствовала себя виноватой, когда ее муж приходил домой в плохом настроении. Она немедленно начинала готовить его любимый ужин, убираться в доме и развлекать его, чтобы "исправить" его состояние. Мария была истощена и чувствовала себя неуспешной, когда ее усилия не помогали.</p>
+
+                    <p>В процессе терапии Мария поняла, что настроение мужа после рабочего дня — это его ответственность. Ее задача — быть поддерживающим партнером, но не "починщиком" его эмоций.</p>
+
+                    <h2>Как установить здоровые границы</h2>
+
+                    <p>Процесс освобождения от чрезмерной эмоциональной ответственности требует времени и практики. Вот несколько шагов, которые помогут:</p>
+
+                    <h3>1. Признайте паттерн</h3>
+                    <p>Первый шаг — осознать, что вы берете на себя ответственность за чужие эмоции. Обратите внимание на моменты, когда вы чувствуете вину за чужое расстройство.</p>
+
+                    <h3>2. Различайте эмпатию и ответственность</h3>
+                    <p>Сочувствие и понимание — это здоровые реакции. Чувство обязанности "исправить" чужие эмоции — нет. Вы можете сопереживать, не беря на себя ответственность.</p>
+
+                    <h3>3. Практикуйте новые реакции</h3>
+                    <p>Вместо: "Извини, что расстроил тебя"<br>
+                    Говорите: "Я вижу, что ты расстроен. Что происходит?"</p>
+
+                    <p>Вместо: "Что я могу сделать, чтобы тебе стало лучше?"<br>
+                    Говорите: "Как я могу тебя поддержать?"</p>
+
+                    <h3>4. Учитесь говорить "нет"</h3>
+                    <p>Право сказать "нет" — это основа здоровых границ. Вы имеете право не соглашаться, даже если это расстроит другого человека.</p>
+
+                    <h2>Что делать, если вас обвиняют</h2>
+
+                    <p>Некоторые люди привыкли перекладывать ответственность за свои эмоции на других. Они могут говорить: "Ты меня разозлил", "Из-за тебя я грущу", "Ты меня довел".</p>
+
+                    <p>В таких ситуациях важно:</p>
+
+                    <ul>
+                        <li>Не принимать обвинения близко к сердцу</li>
+                        <li>Не оправдываться за чужие чувства</li>
+                        <li>Проявлять эмпатию, но не брать ответственность</li>
+                        <li>При необходимости устанавливать четкие границы</li>
+                    </ul>
+
+                    <blockquote>
+                        Помните: вы не можете контролировать чужие реакции, но можете контролировать свои ответы на эти реакции.
+                    </blockquote>
+
+                    <h2>Здоровая альтернатива</h2>
+
+                    <p>Здоровые отношения строятся на принципе: каждый отвечает за свои эмоции. Это не означает равнодушие или эгоизм. Это означает:</p>
+
+                    <ul>
+                        <li>Поддержку без попыток "исправить"</li>
+                        <li>Эмпатию без чувства вины</li>
+                        <li>Честность даже в сложных разговорах</li>
+                        <li>Уважение к автономии другого человека</li>
+                    </ul>
+
+                    <p>Когда мы перестаем нести ответственность за чужие чувства, мы даем другим людям возможность развить собственную эмоциональную зрелость. Мы также освобождаем энергию для заботы о собственном благополучии.</p>
+
+                    <h2>Заключение</h2>
+
+                    <p>Освобождение от чрезмерной эмоциональной ответственности — это путь к более здоровым отношениям и лучшему самочувствию. Этот процесс требует практики, терпения и иногда профессиональной поддержки.</p>
+
+                    <p>Помните: забота о других начинается с заботы о себе. Устанавливая здоровые границы, вы создаете пространство для искренних, зрелых отношений, основанных на взаимном уважении и ответственности.</p>
+                </div>
+
+                <div class="article__tags">
+                    <a href="#" class="article__tag">личные границы</a>
+                    <a href="#" class="article__tag">эмоциональная ответственность</a>
+                    <a href="#" class="article__tag">созависимость</a>
+                    <a href="#" class="article__tag">психология отношений</a>
+                    <a href="#" class="article__tag">самопомощь</a>
+                </div>
+            </article>
+
+            <aside class="sidebar">
+                <div class="sidebar__block">
+                    <h3 class="sidebar__title">Об авторе</h3>
+                    <div class="sidebar__author">
+                        <div class="sidebar__author-avatar">АС</div>
+                        <h3>Анна Смирнова</h3>
+                        <p>Клинический психолог, специалист по работе с созависимостью и личными границами. Опыт работы — 12 лет. Автор курса "Здоровые отношения".</p>
+                    </div>
+                </div>
+
+                <div class="sidebar__block">
+                    <h3 class="sidebar__title">Похожие статьи</h3>
+                    
+                    <div class="sidebar__article" onclick="openRelatedArticle(1)">
+                        <div class="sidebar__article-image">
+                            <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
+                                <rect x="3" y="11" width="18" height="10" rx="2" ry="2" stroke="currentColor" stroke-width="2"/>
+                                <circle cx="12" cy="16" r="1" stroke="currentColor" stroke-width="2"/>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div class="sidebar__article-content">
+                            <h4>Личные границы: как их установить</h4>
+                            <div class="sidebar__article-date">5 января 2025</div>
+                        </div>
+                    </div>
+
+                    <div class="sidebar__article" onclick="openRelatedArticle(2)">
+                        <div class="sidebar__article-image">
+                            <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div class="sidebar__article-content">
+                            <h4>Как понять, что отношения токсичные</h4>
+                            <div class="sidebar__article-date">10 января 2025</div>
+                        </div>
+                    </div>
+
+                    <div class="sidebar__article" onclick="openRelatedArticle(3)">
+                        <div class="sidebar__article-image">
+                            <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2"/>
+                                <circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2"/>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div class="sidebar__article-content">
+                            <h4>Созависимые отношения: признаки и выход</h4>
+                            <div class="sidebar__article-date">28 декабря 2024</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar__block">
+                    <h3 class="sidebar__title">Популярные статьи</h3>
+                    
+                    <div class="sidebar__article" onclick="openRelatedArticle(4)">
+                        <div class="sidebar__article-image">
+                            <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
+                                <path d="M9 11H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-4" stroke="currentColor" stroke-width="2"/>
+                                <path d="M12 2v9" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div class="sidebar__article-content">
+                            <h4>Что делать, если я ничего не хочу</h4>
+                            <div class="sidebar__article-date">12 января 2025</div>
+                        </div>
+                    </div>
+
+                    <div class="sidebar__article" onclick="openRelatedArticle(5)">
+                        <div class="sidebar__article-image">
+                            <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
+                                <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+                                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div class="sidebar__article-content">
+                            <h4>Техники самопомощи при тревоге</h4>
+                            <div class="sidebar__article-date">3 января 2025</div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__section">
+                    <h3>Навигация</h3>
+                    <ul class="footer__nav">
+                        <li><a href="#" class="footer__nav-link">Главная</a></li>
+                        <li><a href="#" class="footer__nav-link">Статьи</a></li>
+                        <li><a href="#" class="footer__nav-link">Специалисты</a></li>
+                        <li><a href="#" class="footer__nav-link">О проекте</a></li>
+                        <li><a href="#" class="footer__nav-link">Контакты</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer__section">
+                    <h3>Подписка на новости</h3>
+                    <p>Получайте новые статьи и материалы первыми</p>
+                    <div class="footer__subscribe">
+                        <input type="email" class="footer__email" placeholder="Ваш email">
+                        <button class="footer__subscribe-btn">Подписаться</button>
+                    </div>
+                </div>
+                
+                <div class="footer__section">
+                    <h3>Контакты</h3>
+                    <div class="footer__contacts">
+                        <p>
+                            <svg class="icon" viewBox="0 0 24 24" fill="none">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="currentColor" stroke-width="2"/>
+                                <polyline points="22,6 12,13 2,6" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            info@youtalk.ru
+                        </p>
+                        <p>
+                            <svg class="icon" viewBox="0 0 24 24" fill="none">
+                                <path d="M22 16.92v-6.92a4 4 0 0 0-4-4h-12a4 4 0 0 0-4 4v6.92" stroke="currentColor" stroke-width="2"/>
+                                <path d="M9 9l3 3 3-3" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            +7 (495) 123-45-67
+                        </p>
+                        <p>
+                            <svg class="icon" viewBox="0 0 24 24" fill="none">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" stroke="currentColor" stroke-width="2"/>
+                                <circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            Москва, ул. Тверская, 1
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer__bottom">
+                <p>&copy; 2025 YouTalk. Все права защищены.</p>
+                <div class="footer__links">
+                    <a href="#">Политика конфиденциальности</a>
+                    <a href="#">Пользовательское соглашение</a>
+                    <a href="#">Публичная оферта</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Мобильное меню
+        const burger = document.getElementById('burger');
+        const nav = document.getElementById('nav');
+
+        burger.addEventListener('click', () => {
+            burger.classList.toggle('active');
+            nav.classList.toggle('active');
+        });
+
+        // Функции для статей в сайдбаре
+        function openRelatedArticle(id) {
+            alert(`Переход к связанной статье ${id}. В реальном проекте здесь был бы переход на соответствующую страницу.`);
+        }
+
+        // Плавная прокрутка для якорей
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Подписка на новости
+        document.querySelector('.footer__subscribe-btn').addEventListener('click', function() {
+            const emailInput = document.querySelector('.footer__email');
+            const email = emailInput.value.trim();
+            
+            if (email && email.includes('@')) {
+                this.textContent = 'Подписано!';
+                this.style.background = '#27ae60';
+                emailInput.value = '';
+                
+                setTimeout(() => {
+                    this.textContent = 'Подписаться';
+                    this.style.background = 'linear-gradient(45deg, #ff6b6b, #ee5a24)';
+                }, 3000);
+            } else {
+                emailInput.style.borderColor = '#e74c3c';
+                emailInput.setAttribute('placeholder', 'Введите корректный email');
+                
+                setTimeout(() => {
+                    emailInput.style.borderColor = '';
+                    emailInput.setAttribute('placeholder', 'Ваш email');
+                }, 3000);
+            }
+        });
+
+        // Обработка Enter в поле email
+        document.querySelector('.footer__email').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.querySelector('.footer__subscribe-btn').click();
+            }
+        });
+
+        // Показать индикатор прочтения
+        let hasReadToEnd = false;
+        
+        window.addEventListener('scroll', () => {
+            const article = document.querySelector('.article__content');
+            const articleBottom = article.offsetTop + article.offsetHeight;
+            const scrollPosition = window.scrollY + window.innerHeight;
+            
+            if (scrollPosition >= articleBottom && !hasReadToEnd) {
+                hasReadToEnd = true;
+                // В реальном проекте здесь можно отправить аналитику
+                console.log('Статья прочитана до конца');
+            }
+        });
+
+        // Бургер меню анимация
+        const style = document.createElement('style');
+        style.textContent = `
+            .header__burger.active .header__burger-line:nth-child(1) {
+                transform: rotate(45deg) translate(8px, 8px);
+            }
+            .header__burger.active .header__burger-line:nth-child(2) {
+                opacity: 0;
+            }
+            .header__burger.active .header__burger-line:nth-child(3) {
+                transform: rotate(-45deg) translate(8px, -8px);
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

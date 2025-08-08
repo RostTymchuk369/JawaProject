@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTalk - Блог о психотерапии и самопомощи</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header__container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 20px;
+        }
+
+        .header__logo {
+            color: white;
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+
+        .header__logo:hover {
+            transform: scale(1.05);
+        }
+
+        .header__nav {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .header__nav-link {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .header__nav-link:hover {
+            color: #ffd700;
+        }
+
+        .header__nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #ffd700;
+            transition: width 0.3s ease;
+        }
+
+        .header__nav-link:hover::after {
+            width: 100%;
+        }
+
+        .header__button {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        .header__button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+        }
+
+        .header__burger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .header__burger-line {
+            width: 25px;
+            height: 3px;
+            background: white;
+            transition: all 0.3s ease;
+        }
+
+        .header__burger.active .header__burger-line:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+
+        .header__burger.active .header__burger-line:nth-child(2) {
+            opacity: 0;
+        }
+
+        .header__burger.active .header__burger-line:nth-child(3) {
+            transform: rotate(-45deg) translate(8px, -8px);
+        }
+
+        /* Main */
+        .main {
+            padding: 3rem 0;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 4rem;
+            padding: 3rem 0;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            border-radius: 20px;
+        }
+
+        .hero__title {
+            font-size: 3rem;
+            color: #333;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero__subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .articles {
+            margin-bottom: 3rem;
+        }
+
+        .articles__header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .articles__title {
+            font-size: 2.5rem;
+            color: #333;
+        }
+
+        .articles__tags {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .articles__tag {
+            background: white;
+            color: #667eea;
+            padding: 8px 16px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 2px solid #667eea;
+            cursor: pointer;
+        }
+
+        .articles__tag:hover,
+        .articles__tag.active {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .articles__grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .article-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .article-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .article-card__image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .article-card__content {
+            padding: 1.5rem;
+        }
+
+        .article-card__title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .article-card__excerpt {
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .article-card__meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+            color: #999;
+        }
+
+        .article-card__date {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .article-card__reading-time {
+            background: #f0f0f0;
+            padding: 4px 8px;
+            border-radius: 10px;
+        }
+
+        .load-more {
+            text-align: center;
+        }
+
+        .load-more__button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .load-more__button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Footer */
+        .footer {
+            background: #2c3e50;
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+
+        .footer__content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer__section h3 {
+            margin-bottom: 1rem;
+            color: #ffd700;
+        }
+
+        .footer__nav {
+            list-style: none;
+        }
+
+        .footer__nav-link {
+            color: #ecf0f1;
+            text-decoration: none;
+            margin-bottom: 0.5rem;
+            display: block;
+            transition: color 0.3s ease;
+        }
+
+        .footer__nav-link:hover {
+            color: #ffd700;
+        }
+
+        .footer__subscribe {
+            display: flex;
+            gap: 10px;
+            margin-top: 1rem;
+        }
+
+        .footer__email {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 25px;
+            outline: none;
+        }
+
+        .footer__subscribe-btn {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .footer__subscribe-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .footer__contacts p {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer__bottom {
+            border-top: 1px solid #34495e;
+            padding-top: 1rem;
+            text-align: center;
+            color: #bdc3c7;
+        }
+
+        .footer__links {
+            margin-top: 1rem;
+        }
+
+        .footer__links a {
+            color: #bdc3c7;
+            text-decoration: none;
+            margin: 0 1rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer__links a:hover {
+            color: #ffd700;
+        }
+
+        /* SVG Icons */
+        .icon {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header__nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(102, 126, 234, 0.95);
+                flex-direction: column;
+                padding: 1rem;
+                gap: 1rem;
+                backdrop-filter: blur(10px);
+            }
+
+            .header__nav.active {
+                display: flex;
+            }
+
+            .header__burger {
+                display: flex;
+            }
+
+            .hero__title {
+                font-size: 2rem;
+            }
+
+            .articles__header {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+
+            .articles__grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer__content {
+                grid-template-columns: 1fr;
+            }
+
+            .footer__subscribe {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            .hero {
+                padding: 2rem 1rem;
+            }
+
+            .hero__title {
+                font-size: 1.8rem;
+            }
+
+            .articles__title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header__container">
+                <a href="#" class="header__logo">YouTalk</a>
+                <nav class="header__nav" id="nav">
+                    <a href="#" class="header__nav-link">Главная</a>
+                    <a href="C:\Users\rostt\OneDrive\Рабочий стол\JawaSc\article.html" class="header__nav-link">Статьи</a>
+                    <a href="#" class="header__nav-link">Специалисты</a>
+                    <a href="#" class="header__nav-link">О нас</a>
+                    <a href="#" class="header__nav-link">Контакты</a>
+                </nav>
+                <button class="header__button">Записаться</button>
+                <div class="header__burger" id="burger">
+                    <span class="header__burger-line"></span>
+                    <span class="header__burger-line"></span>
+                    <span class="header__burger-line"></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <section class="hero">
+                <h1 class="hero__title">Блог о психотерапии и самопомощи</h1>
+                <p class="hero__subtitle">Экспертные материалы о ментальном здоровье, отношениях и личных границах от практикующих психологов</p>
+            </section>
+
+            <section class="articles">
+                <div class="articles__header">
+                    <h2 class="articles__title">Последние статьи</h2>
+                    <div class="articles__tags">
+                        <span class="articles__tag active" data-tag="all">Все темы</span>
+                        <span class="articles__tag" data-tag="therapy">Психотерапия</span>
+                        <span class="articles__tag" data-tag="relationships">Отношения</span>
+                        <span class="articles__tag" data-tag="boundaries">Границы</span>
+                        <span class="articles__tag" data-tag="self-help">Самопомощь</span>
+                    </div>
+                </div>
+
+                <div class="articles__grid" id="articlesGrid">
+                    <article class="article-card" data-category="boundaries" onclick="openArticle(1)">
+                        <div class="article-card__image">
+                            <svg class="icon" width="60" height="60" viewBox="0 0 24 24" fill="none">
+                                <path d="M12 2L2 7v10c0 5.55 3.84 9.74 9 11 5.16-1.26 9-5.45 9-11V7l-10-5z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="article-card__content">
+                            <h3 class="article-card__title">Ответственны ли мы за чужие чувства?</h3>
+                            <p class="article-card__excerpt">Разбираемся в том, где заканчивается наша ответственность и начинается ответственность другого человека...</p>
+                            <div class="article-card__meta">
+                                <span class="article-card__date">
+                                    <svg class="icon" viewBox="0 0 24 24" fill="none">
+                                        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                                        <polyline points="12,6 12,12 16,14" stroke="currentColor" stroke-width="2"/>
+                                    </svg>
+                                    15 января 2025
+                                </span>
+                                <span class="article-card__reading-time">5 мин</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="article-card" data-category="self-help" onclick="openArticle(2)">
+                        <div class="article-card__image">
+                            <svg class="icon" width="60" height="60" viewBox="0 0 24 24" fill="none">
+                                <path d="M9 11H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-4" stroke="currentColor" stroke-width="2"/>
+                                <path d="M12 2v9" stroke="currentColor" stroke-width="2"/>
+                                <path d="m16 6-4-4-4 4" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div class="article-card__content">
+                            <h3 class="article-card__title">Что делать, если я ничего не хочу</h3>
+                            <p class="article-card__excerpt">Потеря мотивации и интереса к жизни - частая проблема. Рассказываем, как вернуть себе желание действовать...</p>
+                            <div class="article-card__meta">
+                                <span class="article-card__date">
+                                    <svg class="icon" viewBox="0 0 24 24" fill="none">
+                                        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                                        <polyline points="12,6 12,12 16,14" stroke="currentColor" stroke-width="2"/>
+                                    </svg>
+                                    12 января 2025
+                                </span>
+                                <span class="article-card__reading-time">7 мин</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="article-card" data-category="relationships" onclick="openArticle(3)">
+                        <div class="article-card__image">
+                            <svg class="icon" width="60" height="60" viewBox="0 0 24 24" fill="none">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div class="article-card__content">
+                            <h3 class="article-card__title">Как понять, что отношения токсичные</h3>
+                            <p class="article-card__excerpt">Признаки нездоровых отношений и способы из них выйти. Важные сигналы, которые нельзя игнорировать...</p>
+                            <div class="article-card__meta">
+                                <span class="article-card__date">
+                                    <svg class="icon" viewBox="0 0 24 24" fill="none">
+                                        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                                        <polyline points="12,6 12,12 16,14" stroke="currentColor" stroke-width="2"/>
+                                    </svg>
+                                    10 января 2025
+                                </span>
+                                <span class="article-card__reading-time">6 мин</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="article-card" data-category="therapy" onclick="openArticle(4)">
+                        <div class="article-card__image">
+                            <svg class="icon" width="60" height="60" viewBox="0 0 24 24" fill="none">
+                                <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2"/>
+                                <path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9 9 4.03 9 9z" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div class="article-card__content">
+                            <h3 class="article-card__title">Как выбрать своего психолога</h3>
+                            <p class="article-card__excerpt">Практические советы по поиску специалиста, который подойдет именно вам. На что обратить внимание...</p>
+                            <div class="article-card__meta">
+                                <span class="article-card__date">
+                                    <svg class="icon" viewBox="0 0 24 24" fill="none">
+                                        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                                        <polyline points="12,6 12,12 16,14" stroke="currentColor" stroke-width="2"/>
+                                    </svg>
+                                    8 января 2025
+                                </span>
+                                <span class="article-card__reading-time">8 мин</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="article-card" data-category="boundaries" onclick="openArticle(5)">
+                        <div class="article-card__image">
+                            <svg class="icon" width="60" height="60" viewBox="0 0 24 24" fill="none">
+                                <rect x="3" y="11" width="18" height="10" rx="2" ry="2" stroke="currentColor" stroke-width="2"/>
+                                <circle cx="12" cy="16" r="1" stroke="currentColor" stroke-width="2"/>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div class="article-card__content">
+                            <h3 class="article-card__title">Личные границы: как их установить</h3>
+                            <p class="article-card__excerpt">Почему важно уметь говорить "нет" и как защитить свое личное пространство без чувства вины...</p>
+                            <div class="article-card__meta">
+                                <span class="article-card__date">
+                                    <svg class="icon" viewBox="0 0 24 24" fill="none">
+                                        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                                        <polyline points="12,6 12,12 16,14" stroke="currentColor" stroke-width="2"/>
+                                    </svg>
+                                    5 января 2025
+                                </span>
+                                <span class="article-card__reading-time">9 мин</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="article-card" data-category="self-help" onclick="openArticle(6)">
+                        <div class="article-card__image">
+                            <svg class="icon" width="60" height="60" viewBox="0 0 24 24" fill="none">
+                                <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+                                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div class="article-card__content">
+                            <h3 class="article-card__title">Техники самопомощи при тревоге</h3>
+                            <p class="article-card__excerpt">Простые и эффективные способы справиться с тревожностью в моменте. Дыхательные техники и упражнения...</p>
+                            <div class="article-card__meta">
+                                <span class="article-card__date">
+                                    <svg class="icon" viewBox="0 0 24 24" fill="none">
+                                        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                                        <polyline points="12,6 12,12 16,14" stroke="currentColor" stroke-width="2"/>
+                                    </svg>
+                                    3 января 2025
+                                </span>
+                                <span class="article-card__reading-time">4 мин</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="load-more">
+                    <button class="load-more__button" onclick="loadMoreArticles()">Загрузить ещё</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__section">
+                    <h3>Навигация</h3>
+                    <ul class="footer__nav">
+                        <li><a href="#" class="footer__nav-link">Главная</a></li>
+                        <li><a href="#" class="footer__nav-link">Статьи</a></li>
+                        <li><a href="#" class="footer__nav-link">Специалисты</a></li>
+                        <li><a href="#" class="footer__nav-link">О проекте</a></li>
+                        <li><a href="#" class="footer__nav-link">Контакты</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer__section">
+                    <h3>Подписка на новости</h3>
+                    <p>Получайте новые статьи и материалы первыми</p>
+                    <div class="footer__subscribe">
+                        <input type="email" class="footer__email" placeholder="Ваш email">
+                        <button class="footer__subscribe-btn">Подписаться</button>
+                    </div>
+                </div>
+                
+                <div class="footer__section">
+                    <h3>Контакты</h3>
+                    <div class="footer__contacts">
+                        <p>
+                            <svg class="icon" viewBox="0 0 24 24" fill="none">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="currentColor" stroke-width="2"/>
+                                <polyline points="22,6 12,13 2,6" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            info@youtalk.ru
+                        </p>
+                        <p>
+                            <svg class="icon" viewBox="0 0 24 24" fill="none">
+                                <path d="M22 16.92v-6.92a4 4 0 0 0-4-4h-12a4 4 0 0 0-4 4v6.92" stroke="currentColor" stroke-width="2"/>
+                                <path d="M9 9l3 3 3-3" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            +7 (495) 123-45-67
+                        </p>
+                        <p>
+                            <svg class="icon" viewBox="0 0 24 24" fill="none">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" stroke="currentColor" stroke-width="2"/>
+                                <circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            Москва, ул. Тверская, 1
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer__bottom">
+                <p>&copy; 2025 YouTalk. Все права защищены.</p>
+                <div class="footer__links">
+                    <a href="#">Политика конфиденциальности</a>
+                    <a href="#">Пользовательское соглашение</a>
+                    <a href="#">Публичная оферта</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Мобильное меню
+        const burger = document.getElementById('burger');
+        const nav = document.getElementById('nav');
+
+        burger.addEventListener('click', () => {
+            burger.classList.toggle('active');
+            nav.classList.toggle('active');
+        });
+
+        // Фильтрация статей по тегам
+        const tags = document.querySelectorAll('.articles__tag');
+        const articles = document.querySelectorAll('.article-card');
+
+        tags.forEach(tag => {
+            tag.addEventListener('click', () => {
+                // Убираем активный класс у всех тегов
+                tags.forEach(t => t.classList.remove('active'));
+                // Добавляем активный класс нажатому тегу
+                tag.classList.add('active');
+
+                const selectedTag = tag.dataset.tag;
+
+                articles.forEach(article => {
+                    if (selectedTag === 'all' || article.dataset.category === selectedTag) {
+                        article.style.display = 'block';
+                        article.style.animation = 'fadeIn 0.5s ease-in-out';
+                    } else {
+                        article.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Функция открытия статьи (переход на страницу статьи)
+        function openArticle(id) {
+            // В реальном проекте здесь был бы переход на страницу статьи
+            // window.location.href = `article.html?id=${id}`;
+            alert(`Переход к статье ${id}. В реальном проекте здесь был бы переход на отдельную страницу статьи.`);
+        }
+
+        // Загрузка дополнительных статей
+        function loadMoreArticles() {
+            const grid = document.getElementById('articlesGrid');
+            const button = document.querySelector('.load-more__button');
+            
+            button.textContent = 'Загружаем...';
+            button.disabled = true;
+
+            // Имитация загрузки
+            setTimeout(() => {
+                const newArticles = [
+                    {
+                        category: 'therapy',
+                        icon: `<path d="M14 9V5a3 3 0 0 0-6 0v4" stroke="currentColor" stroke-width="2"/>
+                               <rect x="2" y="9" width="20" height="12" rx="2" ry="2" stroke="currentColor" stroke-width="2"/>`,
+                        title: 'Мифы о психотерапии',
+                        excerpt: 'Развенчиваем самые распространенные заблуждения о работе с психологом...',
+                        date: '1 января 2025',
+                        time: '6 мин'
+                    },
+                    {
+                        category: 'relationships',
+                        icon: `<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2"/>
+                               <circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2"/>
+                               <path d="M23 21v-2a4 4 0 0 0-3-3.87" stroke="currentColor" stroke-width="2"/>
+                               <path d="M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor" stroke-width="2"/>`,
+                        title: 'Созависимые отношения',
+                        excerpt: 'Признаки созависимости и пути выхода из болезненных отношений...',
+                        date: '28 декабря 2024',
+                        time: '10 мин'
+                    },
+                    {
+                        category: 'self-help',
+                        icon: `<circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                               <path d="M8 14s1.5 2 4 2 4-2 4-2" stroke="currentColor" stroke-width="2"/>
+                               <line x1="9" y1="9" x2="9.01" y2="9" stroke="currentColor" stroke-width="2"/>
+                               <line x1="15" y1="9" x2="15.01" y2="9" stroke="currentColor" stroke-width="2"/>`,
+                        title: 'Как повысить самооценку',
+                        excerpt: 'Практические упражнения для развития уверенности в себе и принятия себя...',
+                        date: '25 декабря 2024',
+                        time: '7 мин'
+                    }
+                ];
+
+                newArticles.forEach((article, index) => {
+                    const articleElement = document.createElement('article');
+                    articleElement.className = 'article-card';
+                    articleElement.dataset.category = article.category;
+                    articleElement.onclick = () => openArticle(7 + index);
+                    articleElement.style.opacity = '0';
+                    articleElement.style.transform = 'translateY(20px)';
+                    
+                    articleElement.innerHTML = `
+                        <div class="article-card__image">
+                            <svg class="icon" width="60" height="60" viewBox="0 0 24 24" fill="none">
+                                ${article.icon}
+                            </svg>
+                        </div>
+                        <div class="article-card__content">
+                            <h3 class="article-card__title">${article.title}</h3>
+                            <p class="article-card__excerpt">${article.excerpt}</p>
+                            <div class="article-card__meta">
+                                <span class="article-card__date">
+                                    <svg class="icon" viewBox="0 0 24 24" fill="none">
+                                        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                                        <polyline points="12,6 12,12 16,14" stroke="currentColor" stroke-width="2"/>
+                                    </svg>
+                                    ${article.date}
+                                </span>
+                                <span class="article-card__reading-time">${article.time}</span>
+                            </div>
+                        </div>
+                    `;
+                    
+                    grid.appendChild(articleElement);
+                    
+                    // Анимация появления
+                    setTimeout(() => {
+                        articleElement.style.transition = 'all 0.5s ease';
+                        articleElement.style.opacity = '1';
+                        articleElement.style.transform = 'translateY(0)';
+                    }, index * 100);
+                });
+
+                button.textContent = 'Загрузить ещё';
+                button.disabled = false;
+                
+                // После второй загрузки скрываем кнопку
+                if (grid.children.length >= 12) {
+                    button.style.display = 'none';
+                }
+            }, 1500);
+        }
+
+        // Плавная прокрутка для ссылок
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Подписка на новости
+        document.querySelector('.footer__subscribe-btn').addEventListener('click', function() {
+            const emailInput = document.querySelector('.footer__email');
+            const email = emailInput.value.trim();
+            
+            if (email && email.includes('@')) {
+                this.textContent = 'Подписано!';
+                this.style.background = '#27ae60';
+                emailInput.value = '';
+                
+                setTimeout(() => {
+                    this.textContent = 'Подписаться';
+                    this.style.background = 'linear-gradient(45deg, #ff6b6b, #ee5a24)';
+                }, 3000);
+            } else {
+                emailInput.style.borderColor = '#e74c3c';
+                emailInput.setAttribute('placeholder', 'Введите корректный email');
+                
+                setTimeout(() => {
+                    emailInput.style.borderColor = '';
+                    emailInput.setAttribute('placeholder', 'Ваш email');
+                }, 3000);
+            }
+        });
+
+        // Обработка Enter в поле email
+        document.querySelector('.footer__email').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.querySelector('.footer__subscribe-btn').click();
+            }
+        });
+
+        // Добавляем CSS анимации
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(20px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+            
+            @keyframes pulse {
+                0% { transform: scale(1); }
+                50% { transform: scale(1.05); }
+                100% { transform: scale(1); }
+            }
+            
+            .header__logo:hover {
+                animation: pulse 0.6s ease-in-out;
+            }
+            
+            .article-card:hover .article-card__image svg {
+                animation: pulse 0.6s ease-in-out;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
